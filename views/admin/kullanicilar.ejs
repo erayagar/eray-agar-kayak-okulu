@@ -1,0 +1,21 @@
+<%- include("ust") %>
+<div class="table-responsive"><table class="table align-middle bg-white">
+    <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Yetki</th></tr></thead>
+    <tbody>
+    <% users.forEach(u => { %>
+        <tr><td><%= u.adsoyad %></td><td><%= u.email %></td><td>
+            <% if (u.id === user.id) { %>Admin (siz)<% } else { %>
+            <form class="d-flex gap-2" action="/admin/kullanicilar/rol/<%= u.id %>" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <select class="form-select form-select-sm w-auto" name="rol" aria-label="Yetki">
+                    <% [["visitor", "Ziyaretçi"], ["user", "Yetkili kullanıcı"], ["admin", "Admin"]].forEach(r => { %>
+                        <option value="<%= r[0] %>" <%= u.rol === r[0] ? "selected" : "" %>><%= r[1] %></option>
+                    <% }) %>
+                </select>
+                <button class="btn btn-sm btn-outline-primary" type="submit">Kaydet</button>
+            </form><% } %>
+        </td></tr>
+    <% }) %>
+    </tbody>
+</table></div>
+<%- include("alt") %>

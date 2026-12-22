@@ -1,0 +1,4 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Fiyatlar", alt: "Kişi başı ders ve kiralama ücretleri. Proje için hazırlanmış örnek fiyatlardır." }) %>
+<section class="kap bolum"><ul class="takvim fiyat"><% fiyatlar.forEach(f => { %><li><b><%= f.ad %></b><span><%= f.fiyat %></span></li><% }) %></ul></section>
+<%- include("../partials/alt") %>

@@ -1,0 +1,9 @@
+<%- include("ust") %>
+<div class="row g-3 mb-4">
+    <% [["Toplam ziyaret", toplamZiyaret], ["Çevrimiçi üye", onlineSayisi], ["Haber ve duyuru", haberSayisi], ["Galeri resmi", resimSayisi], ["Kayıtlı üye", userSayisi]].forEach(k => { %>
+        <div class="col-6 col-lg"><div class="card h-100"><div class="card-body"><div class="text-secondary"><%= k[0] %></div><div class="sayi"><%= k[1] %></div></div></div></div>
+    <% }) %>
+</div>
+<a class="btn btn-primary" href="/admin/haberler/ekle">Haber ekle</a>
+<a class="btn btn-outline-primary" href="/admin/galeri/ekle">Resim ekle</a>
+<%- include("alt") %>

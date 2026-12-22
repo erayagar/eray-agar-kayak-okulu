@@ -1,0 +1,7 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Ders programı", alt: "Haftalık grup dersleri. Bu sayfa yetkili üyelere açıktır." }) %>
+<section class="kap bolum"><div class="tablo-kap"><table>
+    <thead><tr><th>Saat</th><th>Pazartesi</th><th>Çarşamba</th><th>Cuma</th><th>Cumartesi</th></tr></thead>
+    <tbody><% program.forEach(p => { %><tr><th><%= p.saat %></th><td><%= p.pazartesi %></td><td><%= p.carsamba %></td><td><%= p.cuma %></td><td><%= p.cumartesi %></td></tr><% }) %></tbody>
+</table></div></section>
+<%- include("../partials/alt") %>

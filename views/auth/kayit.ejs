@@ -1,0 +1,12 @@
+<%- include("../partials/ust") %>
+<section class="form-sayfa"><form action="/kayit" method="post">
+    <h1>Kayıt ol</h1>
+    <% if (mesaj) { %><p class="mesaj" role="alert"><%= mesaj %></p><% } %>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Ad soyad <input type="text" name="adsoyad" autocomplete="name" required></label>
+    <label>E-posta <input type="email" name="email" autocomplete="email" required></label>
+    <label>Şifre <small>En az 6 karakter</small><input type="password" name="sifre" minlength="6" autocomplete="new-password" required></label>
+    <button class="hap" type="submit">Kayıt ol</button>
+    <p>Zaten üye misin? <a href="/giris">Giriş yap</a></p>
+</form></section>
+<%- include("../partials/alt") %>

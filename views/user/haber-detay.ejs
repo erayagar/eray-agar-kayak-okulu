@@ -1,0 +1,12 @@
+<%- include("../partials/ust") %>
+<article class="detay">
+    <header>
+        <p class="kunye"><b class="<%= haber.tur === 'Duyuru' ? 'duyuru' : '' %>"><%= haber.tur %></b> <%= haber.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></p>
+        <h1><%= haber.baslik %></h1>
+        <p class="ozet"><%= haber.ozet %></p>
+    </header>
+    <% if (haber.resim) { %><img src="<%= haber.resim %>" alt=""><% } %>
+    <div class="metin"><%= haber.icerik %></div>
+    <a class="hap cizgi koyu" href="/haberler">Tüm haberler</a>
+</article>
+<%- include("../partials/alt") %>

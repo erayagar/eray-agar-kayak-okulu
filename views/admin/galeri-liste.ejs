@@ -1,0 +1,17 @@
+<%- include("ust") %>
+<a class="btn btn-primary mb-3" href="/admin/galeri/ekle">Resim ekle</a>
+<div class="row g-3">
+    <% resimler.forEach(r => { %>
+        <div class="col-6 col-lg-4"><div class="card h-100">
+            <img class="card-img-top galeri-resim" src="<%= r.resim %>" alt="">
+            <div class="card-body"><p><%= r.baslik %></p>
+                <a class="btn btn-sm btn-outline-primary" href="/admin/galeri/duzenle/<%= r.id %>">Düzenle</a>
+                <form class="d-inline" action="/admin/galeri/sil/<%= r.id %>" method="post" onsubmit="return confirm('Bu resim silinsin mi?')">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Sil</button>
+                </form>
+            </div>
+        </div></div>
+    <% }) %>
+</div>
+<%- include("alt") %>

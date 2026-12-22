@@ -1,0 +1,12 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Dersler", alt: "Seviyeler pist renkleriyle aynı. Her derste en fazla sekiz kişi var." }) %>
+<section class="kap bolum ders-liste">
+    <% dersler.forEach(d => { %>
+        <article id="<%= d.renk %>" class="ders <%= d.renk %>">
+            <img src="/images/site/<%= d.renk %>.jpg" alt="">
+            <div><span class="pist-isaret"><%= d.seviye %></span><h2><%= d.ad %></h2><p><%= d.kazanim %></p></div>
+            <dl><div><dt>Kimler için</dt><dd><%= d.kime %></dd></div><div><dt>Süre</dt><dd><%= d.sure %></dd></div></dl>
+        </article>
+    <% }) %>
+</section>
+<%- include("../partials/alt") %>

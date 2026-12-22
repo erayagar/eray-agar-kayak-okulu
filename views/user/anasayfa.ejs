@@ -1,0 +1,65 @@
+<%- include("../partials/ust") %>
+<section class="hero">
+    <div class="kap">
+        <h1>Kaymayı<br>Palandöken'de<br>öğren</h1>
+        <p>Kayak ve snowboard dersleri. Yeşil pistte başla, hazır olduğunda bir sonraki renge geç.</p>
+        <div class="hero-dugme">
+            <a class="hap" href="/dersler">Dersleri gör</a>
+            <% if (!user) { %><a class="hap cizgi" href="/kayit">Kayıt ol</a><% } %>
+        </div>
+    </div>
+</section>
+
+<section class="kunyeler"><dl class="kap">
+    <div><dt>Zirve</dt><dd>3.200 m</dd></div>
+    <div><dt>Pist</dt><dd>28</dd></div>
+    <div><dt>Toplam uzunluk</dt><dd>37,6 km</dd></div>
+    <div><dt>Lift</dt><dd>10</dd></div>
+</dl></section>
+
+<section class="kap bolum">
+    <div class="bolum-ust"><h2>Dersler</h2><p>Seviyeler pist renkleriyle aynı.</p></div>
+    <div class="ders-kartlar">
+        <% dersler.forEach(d => { %>
+            <a class="ders-kart <%= d.renk %>" href="/dersler#<%= d.renk %>">
+                <img src="/images/site/<%= d.renk %>.jpg" alt="" loading="lazy">
+                <div>
+                    <span class="pist-isaret"><%= d.seviye %></span>
+                    <h3><%= d.ad %></h3>
+                    <p><%= d.kime %></p>
+                </div>
+            </a>
+        <% }) %>
+    </div>
+</section>
+
+<% if (etkinlikler.length) { %>
+<section class="takvim-bolum"><div class="kap takvim-ic">
+    <div class="siradaki">
+        <img src="/images/site/<%= etkinlikler[0].resim || "takvim.jpg" %>" alt="" loading="lazy">
+        <div><p>Sıradaki etkinlik</p><h3><%= etkinlikler[0].ad %></h3><p><%= etkinlikler[0].tarih %></p></div>
+    </div>
+    <div>
+        <h2>Kış takvimi</h2>
+        <ul><% etkinlikler.slice(1, 5).forEach(e => { %><li><span><%= e.tarih %></span><b><%= e.ad %></b></li><% }) %></ul>
+        <a class="hap cizgi" href="/etkinlikler"><%= user ? "Tüm etkinlikler" : "Tümü için giriş yap" %></a>
+    </div>
+</div></section>
+<% } %>
+
+<% if (haberler.length) { %>
+<section class="kap bolum">
+    <div class="bolum-ust"><h2>Haberler ve duyurular</h2><a class="hap cizgi koyu" href="/haberler">Tüm haberler</a></div>
+    <div class="haberler">
+        <% haberler.forEach(h => { %><%- include("../partials/haber-kart", { h }) %><% }) %>
+    </div>
+</section>
+<% } %>
+
+<% if (resimler.length) { %>
+<section class="koyu-bolum">
+    <div class="kap"><h2>Pistten kareler</h2></div>
+    <%- include("../partials/slider") %>
+</section>
+<% } %>
+<%- include("../partials/alt") %>

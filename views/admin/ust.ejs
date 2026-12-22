@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %> | Admin</title>
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<aside class="yan">
+    <a class="marka" href="/admin">Eray Ağar Kayak Okulu</a>
+    <nav>
+        <a href="/admin">Panel</a>
+        <a href="/admin/haberler">Haberler</a>
+        <a href="/admin/galeri">Galeri</a>
+        <a href="/admin/kullanicilar">Kullanıcılar</a>
+        <a href="/">Siteyi gör</a>
+    </nav>
+    <form action="/cikis" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="btn btn-sm btn-outline-light" type="submit">Çıkış yap</button>
+    </form>
+</aside>
+<main class="icerik">
+    <h1><%= title %></h1>
+    <% if (mesaj) { %><div class="alert alert-info" role="status"><%= mesaj %></div><% } %>

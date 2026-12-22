@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %><%= aktifUrl === "/" ? "" : " | Eray Ağar Kayak Okulu" %></title>
+    <meta name="description" content="<%= locals.haber ? haber.ozet : "Palandöken'de kayak ve snowboard dersleri." %>">
+    <link rel="icon" href="/favicon.svg">
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="<%= aktifUrl === '/' ? 'anasayfa' : '' %>">
+<div class="serit"><div class="kap">
+    <span>Kış sezonu 21 Kasım - 15 Nisan</span>
+    <span class="serit-sayac"><i class="nokta"></i><%= onlineSayisi %> üye çevrimiçi</span>
+    <span><%= toplamZiyaret %> ziyaret</span>
+</div></div>
+<header class="ust">
+    <div class="kap ust-ic">
+        <a class="logo" href="/">Eray Ağar <small>Kayak Okulu</small></a>
+        <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+        <nav id="menu" class="menu">
+            <% menuler.forEach(m => { %>
+                <a href="<%= m.url %>" class="<%= aktifUrl === m.url ? 'secili' : '' %>"><%= m.ad %></a>
+            <% }) %>
+            <span class="hesap">
+            <% if (user) { %>
+                <% if (user.rol === "admin") { %><a class="hap kucuk" href="/admin">Admin paneli</a><% } %>
+                <form action="/cikis" method="post">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="cikis" type="submit">Çıkış yap</button>
+                </form>
+            <% } else { %>
+                <a class="hap kucuk" href="/giris">Giriş yap</a>
+            <% } %>
+            </span>
+        </nav>
+    </div>
+</header>
+<main>

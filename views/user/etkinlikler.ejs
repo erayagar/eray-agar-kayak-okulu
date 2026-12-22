@@ -1,0 +1,7 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Etkinlikler", alt: "Palandöken'in 2027 kış takvimi. Yarış günlerinde ders saatleri değişebilir." }) %>
+<section class="kap bolum">
+    <ul class="takvim"><% etkinlikler.forEach(e => { %><li><span><%= e.tarih %></span><b><%= e.ad %></b></li><% }) %></ul>
+    <p class="kaynak">Tarihler ejder3200.com etkinlik takviminden alınmıştır.</p>
+</section>
+<%- include("../partials/alt") %>

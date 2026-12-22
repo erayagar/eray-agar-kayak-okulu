@@ -1,0 +1,6 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Galeri", alt: "Sağa sola kaydır, büyütmek için resme tıkla." }) %>
+<section class="koyu-bolum bitisik">
+    <% if (resimler.length) { %><%- include("../partials/slider") %><% } else { %><p class="kap">Henüz resim eklenmedi.</p><% } %>
+</section>
+<%- include("../partials/alt") %>

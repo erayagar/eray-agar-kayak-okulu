@@ -1,0 +1,30 @@
+{
+  "name": "eray-agar-kayak-okulu",
+  "version": "1.0.0",
+  "description": "Kayak okulu web sitesi (MYAZ470 proje)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "sifirla": "node data/sifirla.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.9",
+    "csurf": "^1.11.0",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "sequelize": "^6.37.8",
+    "slugify": "^1.6.9"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "private": true
+}

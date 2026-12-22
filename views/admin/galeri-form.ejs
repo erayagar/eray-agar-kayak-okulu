@@ -1,0 +1,11 @@
+<%- include("ust") %>
+<form class="card card-body form-kart" method="post" enctype="multipart/form-data"
+      action="/admin/galeri/<%= kayit ? 'duzenle/' + kayit.id : 'ekle' %>?_csrf=<%= encodeURIComponent(csrfToken) %>">
+    <label class="form-label" for="baslik">Başlık</label>
+    <input class="form-control" id="baslik" name="baslik" maxlength="200" required value="<%= kayit ? kayit.baslik : '' %>">
+    <label class="form-label" for="resim">Resim <small class="text-secondary">JPG, PNG veya WEBP, en fazla 5 MB</small></label>
+    <% if (kayit) { %><img class="onizleme" src="<%= kayit.resim %>" alt="Şu anki resim"><% } %>
+    <input class="form-control" type="file" id="resim" name="resim" accept="image/jpeg,image/png,image/webp" <%= kayit ? "" : "required" %>>
+    <div class="mt-4"><button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-link" href="/admin/galeri">Vazgeç</a></div>
+</form>
+<%- include("alt") %>

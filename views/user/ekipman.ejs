@@ -1,0 +1,4 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Ekipman rehberi", alt: "Kiralarken ya da satın alırken nelere bakmalı?" }) %>
+<section class="kap bolum ekipman"><% ekipman.forEach(e => { %><article><h2><%= e.ad %></h2><p><%= e.aciklama %></p></article><% }) %></section>
+<%- include("../partials/alt") %>

@@ -1,0 +1,14 @@
+<div class="slider">
+    <div class="slider-serit" tabindex="0" aria-label="Resim galerisi">
+        <% resimler.forEach(r => { %>
+            <figure id="resim-<%= r.id %>">
+                <img src="<%= r.resim %>" alt="<%= r.baslik %>">
+                <figcaption><%= r.baslik %></figcaption>
+            </figure>
+        <% }) %>
+    </div>
+    <div class="slider-dugmeler">
+        <button type="button" data-yon="-1" aria-label="Önceki resim">←</button>
+        <button type="button" data-yon="1" aria-label="Sonraki resim">→</button>
+    </div>
+</div>

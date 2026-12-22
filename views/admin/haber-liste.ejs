@@ -1,0 +1,21 @@
+<%- include("ust") %>
+<a class="btn btn-primary mb-3" href="/admin/haberler/ekle">Haber ekle</a>
+<div class="table-responsive"><table class="table align-middle bg-white">
+    <thead><tr><th>Resim</th><th>Başlık</th><th>Tür</th><th>Tarih</th><th></th></tr></thead>
+    <tbody>
+    <% haberler.forEach(h => { %>
+        <tr>
+            <td><% if (h.resim) { %><img class="kucuk-resim" src="<%= h.resim %>" alt=""><% } %></td>
+            <td><%= h.baslik %></td><td><%= h.tur %></td><td class="text-nowrap"><%= h.createdAt.toLocaleDateString("tr-TR") %></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" href="/admin/haberler/duzenle/<%= h.id %>">Düzenle</a>
+                <form class="d-inline" action="/admin/haberler/sil/<%= h.id %>" method="post" onsubmit="return confirm('Bu kayıt silinsin mi?')">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Sil</button>
+                </form>
+            </td>
+        </tr>
+    <% }) %>
+    </tbody>
+</table></div>
+<%- include("alt") %>

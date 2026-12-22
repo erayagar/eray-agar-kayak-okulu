@@ -1,0 +1,8 @@
+<a class="haber-kart" href="/haber/<%= h.slug %>">
+    <% if (h.resim) { %><img src="<%= h.resim %>" alt="" loading="lazy"><% } %>
+    <div>
+        <p class="kunye"><b class="<%= h.tur === 'Duyuru' ? 'duyuru' : '' %>"><%= h.tur %></b> <%= h.createdAt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) %></p>
+        <h3><%= h.baslik %></h3>
+        <p><%= h.ozet %></p>
+    </div>
+</a>

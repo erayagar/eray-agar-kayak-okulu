@@ -1,0 +1,27 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Site haritası", alt: "Sitedeki bütün sayfalar. Yeni bir haber eklendiğinde liste kendiliğinden güncellenir." }) %>
+<section class="kap bolum harita">
+    <div>
+        <h2>Sayfalar</h2>
+        <ul>
+            <% tumMenuler.filter(m => !m.roller).forEach(m => { %><li><a href="<%= m.url %>"><%= m.ad %></a></li><% }) %>
+            <li><a href="/site-haritasi">Site haritası</a></li>
+            <% if (!user) { %><li><a href="/giris">Giriş yap</a></li><li><a href="/kayit">Kayıt ol</a></li><% } %>
+        </ul>
+        <h2>Üye sayfaları</h2>
+        <ul>
+            <% tumMenuler.filter(m => m.roller).forEach(m => { %>
+                <li><a href="<%= m.url %>"><%= m.ad %></a> <small><%= m.roller.includes("visitor") ? "Üyelere açık" : "Yetkili üyelere açık" %></small></li>
+            <% }) %>
+        </ul>
+    </div>
+    <div>
+        <h2>Haberler ve duyurular <small><%= haberler.length %></small></h2>
+        <ul><% haberler.forEach(h => { %><li><a href="/haber/<%= h.slug %>"><%= h.baslik %></a> <small><%= h.tur %></small></li><% }) %></ul>
+    </div>
+    <div>
+        <h2>Galeri <small><%= resimler.length %></small></h2>
+        <ul><% resimler.forEach(r => { %><li><a href="/galeri#resim-<%= r.id %>"><%= r.baslik %></a></li><% }) %></ul>
+    </div>
+</section>
+<%- include("../partials/alt") %>

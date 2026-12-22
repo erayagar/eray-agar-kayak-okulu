@@ -1,0 +1,12 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Pistler", alt: "Dersleri verdiğimiz iki kayak merkezi ve pist renklerinin anlamı." }) %>
+<section class="kap bolum">
+    <div class="merkezler"><% merkezler.forEach(m => { %>
+        <article><h2><%= m.ad %></h2><dl>
+            <div><dt>Zirve</dt><dd><%= m.zirve %></dd></div><div><dt>Pist</dt><dd><%= m.pist %></dd></div><div><dt>Lift</dt><dd><%= m.lift %></dd></div>
+        </dl></article><% }) %>
+    </div>
+    <ul class="renkler"><% renkler.forEach(r => { %><li class="<%= r.renk %>"><span class="pist-isaret"><%= r.ad %></span><p><%= r.aciklama %></p></li><% }) %></ul>
+    <p class="kaynak">Zirve, pist ve lift bilgileri ejder3200.com sitesinden alınmıştır.</p>
+</section>
+<%- include("../partials/alt") %>

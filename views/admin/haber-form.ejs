@@ -1,0 +1,21 @@
+<%- include("ust") %>
+<%# Resim gönderilen formlarda (multipart) token adresin sonuna eklenir. Derste de böyle yapmıştık. %>
+<form class="card card-body form-kart" method="post" enctype="multipart/form-data"
+      action="/admin/haberler/<%= haber ? 'duzenle/' + haber.id : 'ekle' %>?_csrf=<%= encodeURIComponent(csrfToken) %>">
+    <label class="form-label" for="tur">Tür</label>
+    <select class="form-select" id="tur" name="tur">
+        <option <%= haber && haber.tur === "Haber" ? "selected" : "" %>>Haber</option>
+        <option <%= haber && haber.tur === "Duyuru" ? "selected" : "" %>>Duyuru</option>
+    </select>
+    <label class="form-label" for="baslik">Başlık</label>
+    <input class="form-control" id="baslik" name="baslik" maxlength="200" required value="<%= haber ? haber.baslik : '' %>">
+    <label class="form-label" for="ozet">Kısa özet</label>
+    <input class="form-control" id="ozet" name="ozet" maxlength="300" required value="<%= haber ? haber.ozet : '' %>">
+    <label class="form-label" for="icerik">Metin</label>
+    <textarea class="form-control" id="icerik" name="icerik" rows="9" required><%= haber ? haber.icerik : "" %></textarea>
+    <label class="form-label" for="resim">Resim <small class="text-secondary">JPG, PNG veya WEBP, en fazla 5 MB</small></label>
+    <% if (haber && haber.resim) { %><img class="onizleme" src="<%= haber.resim %>" alt="Şu anki resim"><% } %>
+    <input class="form-control" type="file" id="resim" name="resim" accept="image/jpeg,image/png,image/webp">
+    <div class="mt-4"><button class="btn btn-primary" type="submit">Kaydet</button> <a class="btn btn-link" href="/admin/haberler">Vazgeç</a></div>
+</form>
+<%- include("alt") %>

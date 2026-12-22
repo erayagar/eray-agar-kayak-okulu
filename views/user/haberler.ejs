@@ -1,0 +1,14 @@
+<%- include("../partials/ust") %>
+<%- include("../partials/baslik", { baslik: "Haberler ve duyurular" }) %>
+<section class="kap bolum">
+    <nav class="filtre" aria-label="Filtre">
+        <a href="/haberler" class="<%= !tur ? 'secili' : '' %>">Tümü</a>
+        <a href="/haberler?tur=Haber" class="<%= tur === 'Haber' ? 'secili' : '' %>">Haberler</a>
+        <a href="/haberler?tur=Duyuru" class="<%= tur === 'Duyuru' ? 'secili' : '' %>">Duyurular</a>
+    </nav>
+    <div class="haberler">
+        <% haberler.forEach(h => { %><%- include("../partials/haber-kart", { h }) %><% }) %>
+    </div>
+    <% if (!haberler.length) { %><p>Bu bölümde henüz bir kayıt yok.</p><% } %>
+</section>
+<%- include("../partials/alt") %>
